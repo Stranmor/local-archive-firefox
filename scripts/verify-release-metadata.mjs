@@ -65,7 +65,7 @@ assert.doesNotMatch(packageJson, /discord/iu, 'Package scripts and description m
 assert.match(packageJson, /scripts\/run-rust\.mjs/u, 'Rust npm scripts must use the project toolchain runner');
 assert.match(ci, /run:\s+npm run package:release/u, 'CI must build and verify the release artifacts');
 assert.match(ci, /artifacts\/RELEASE-MANIFEST\.json/u, 'CI must preserve the release manifest');
-assert.match(ci, /actions\/download-artifact@v4/u, 'CI consumer must download the verified release artifact');
+assert.match(ci, /actions\/download-artifact@(?:v4|[0-9a-f]{40})/u, 'CI consumer must download the verified release artifact');
 assert.match(ci, /node scripts\/verify-release-artifacts\.mjs/u, 'CI consumer must validate the downloaded release artifact');
 assert.match(ci, /node scripts\/prepare-release-consumer\.mjs/u, 'CI consumer must prepare the exact manifest-selected archive');
 assert.match(ci, /LOCAL_ARCHIVE_RELEASE_MANIFEST:\s+artifacts\/RELEASE-MANIFEST\.json/u, 'CI E2E must receive the exact release manifest path');

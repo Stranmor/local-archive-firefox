@@ -20,10 +20,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Use Node.js 24.19.0
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24.19.0
           cache: npm
@@ -47,14 +49,14 @@ jobs:
         run: npm run package:release
 
       - name: Preserve unpacked extension
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: local-archive-firefox-unpacked
           path: .output/firefox-mv3
           if-no-files-found: error
 
       - name: Preserve release artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: local-archive-firefox-release
           path: |
@@ -75,10 +77,12 @@ jobs:
         firefox: ['142.0', 'latest']
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Use Node.js 24.19.0
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24.19.0
           cache: npm
@@ -96,7 +100,7 @@ jobs:
         run: npm ci
 
       - name: Download exact release artifact from verify job
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: local-archive-firefox-release
           path: artifacts
@@ -137,7 +141,7 @@ jobs:
             ".output/e2e-firefox-${{ matrix.firefox }}/telegram/consumer-proof.json"
 
       - name: Preserve consumer evidence
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: local-archive-firefox-e2e-${{ matrix.firefox }}
           path: .output/e2e-firefox-${{ matrix.firefox }}
@@ -150,10 +154,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Use Node.js 24.19.0
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24.19.0
           cache: npm
@@ -194,7 +200,7 @@ jobs:
         run: npm run check:live-smoke
 
       - name: Preserve typed live-origin evidence
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: telearchive-telegram-web-live-smoke
           path: .output/telegram-web-live-smoke/evidence.json
