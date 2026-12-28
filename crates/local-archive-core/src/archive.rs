@@ -427,8 +427,11 @@ fn inspect_archive<R: Read + std::io::Seek>(
                 "The ZIP mixes encrypted and unencrypted files.",
             ));
         }
-        all_aes_256 &=
-            !encrypted || matches!(file.get_metadata().aes_mode, Some((AesMode::Aes256, _)));
+        all_aes_256 &= !encrypted
+            || matches!(
+                file.get_metadata().aes_settings(),
+                Some((AesMode::Aes256, _))
+            );
         uncompressed_bytes = uncompressed_bytes
             .checked_add(file.size())
             .filter(|total| *total <= MAX_ARCHIVE_BYTES as u64)
